@@ -44,3 +44,117 @@ FakeReviewShield/
 ├── data/
 ├── requirements.txt
 └── README.md
+## ⚙️ Complete Installation & Setup Guide
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/FakeReviewShield.git
+```
+
+---
+
+### 2️⃣ Navigate to Project Folder
+
+```bash
+cd FakeReviewShield
+```
+
+---
+
+### 3️⃣ Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+---
+
+### 4️⃣ Activate Virtual Environment
+
+#### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+#### Mac/Linux
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+### 5️⃣ Install Required Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+### 6️⃣ Dataset Setup
+
+- Download an Amazon/Yelp review dataset
+- Place the dataset inside:
+
+```bash
+data/raw/
+```
+
+- Update the dataset filename inside:
+
+```bash
+scripts/json_to_csv.py
+```
+
+---
+
+### 7️⃣ Convert JSON Dataset to CSV
+
+```bash
+python scripts/json_to_csv.py
+```
+
+---
+
+### 8️⃣ Preprocess Dataset
+
+```bash
+python scripts/preprocess.py
+```
+
+---
+
+### 9️⃣ Train DistilBERT Model
+
+```bash
+python scripts/train_model.py
+```
+
+---
+
+### 🔟 Evaluate Model
+
+```bash
+python scripts/evaluate.py
+```
+
+---
+
+### 1️⃣1️⃣ Launch Streamlit Application
+
+```bash
+streamlit run app/main.py
+```
+
+---
+
+## 🌐 Streamlit Features
+
+- Single review analysis
+- Bulk CSV review prediction
+- Confidence scoring
+- Hybrid suspicion analysis
+- Interactive dashboard
