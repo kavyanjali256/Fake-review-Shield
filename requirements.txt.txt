@@ -1,0 +1,11 @@
+torch
+transformers
+pandas
+numpy
+scikit-learn
+streamlit
+matplotlib
+seaborn
+datasets
+accelerate
+sentencepiece
