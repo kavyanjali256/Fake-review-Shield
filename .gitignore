@@ -2,5 +2,6 @@ venv/
 __pycache__/
 models/
 logs/
+data/raw/
+data/processed
 *.pyc
-.env
