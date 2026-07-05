@@ -8,7 +8,8 @@ Fake Review Shield is an AI-powered fake review detection system that identifies
 - DistilBERT transformer model
 - Confidence score prediction
 - Hybrid suspicion scoring
-- Bulk CSV review analysis
+- Bulk CSV review analysis with common review-column detection
+- Downloadable bulk prediction results
 - Interactive Streamlit dashboard
 
 ---
@@ -44,12 +45,14 @@ FakeReviewShield/
 ├── data/
 ├── requirements.txt
 └── README.md
+```
+
 ## ⚙️ Complete Installation & Setup Guide
 
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/FakeReviewShield.git
+git clone https://github.com/kavyanjali256/Fake-review-Shield.git
 ```
 
 ---
@@ -158,3 +161,14 @@ streamlit run app/main.py
 - Confidence scoring
 - Hybrid suspicion analysis
 - Interactive dashboard
+
+## 📄 CSV Upload Format
+
+Bulk analysis accepts review text in `review`, `review_text`, `tweet_text`,
+`full_text`, `text`, `content`, `comment`, or `message`.
+
+```csv
+tweet_text,rating
+"The product description matched the item",5
+"This review looks copied from another listing",1
+```
