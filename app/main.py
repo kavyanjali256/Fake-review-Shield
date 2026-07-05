@@ -4,6 +4,29 @@ import pandas as pd
 from predictor import predict_review
 from novelty_feature import sentiment_rating_mismatch
 
+REVIEW_COLUMN_ALIASES = (
+    "review",
+    "review_text",
+    "tweet_text",
+    "full_text",
+    "text",
+    "content",
+    "comment",
+    "message",
+)
+
+
+def find_review_column(columns):
+    normalized_columns = {
+        str(column).strip().lower(): column
+        for column in columns
+    }
+    for alias in REVIEW_COLUMN_ALIASES:
+        if alias in normalized_columns:
+            return normalized_columns[alias]
+    return None
+
+
 # Page config
 st.set_page_config(
     page_title="Fake Review Shield",
@@ -83,13 +106,26 @@ if uploaded_file is not None:
     st.write("Uploaded Data")
     st.dataframe(df.head())
 
+    review_column = find_review_column(df.columns)
+
     # Check column
-    if "review" not in df.columns:
+    if review_column is None:
         st.error(
-            "CSV must contain a column named 'review'"
+            "CSV must contain a review text column such as "
+            "'review', 'review_text', 'tweet_text', 'full_text', "
+            "'text', 'content', 'comment', or 'message'."
         )
 
     else:
+        if review_column != "review":
+            df = df.rename(columns={review_column: "review"})
+
+        df["review"] = df["review"].astype(str).str.strip()
+        df = df[df["review"] != ""]
+
+        if df.empty:
+            st.error("The selected review column does not contain any text.")
+            st.stop()
 
         predictions = []
         confidences = []
@@ -109,6 +145,12 @@ if uploaded_file is not None:
         st.subheader("Prediction Results")
 
         st.dataframe(df)
+        st.download_button(
+            "Download Results CSV",
+            df.to_csv(index=False),
+            "fake_review_predictions.csv",
+            "text/csv"
+        )
 
 # Footer
 st.divider()
